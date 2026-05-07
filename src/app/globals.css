@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design Tokens ─────────────────────────────────── */
+:root {
+  --color-bg:            #F9F9F9;
+  --color-surface:       #FFFFFF;
+  --color-ink:           #0A0A0A;
+  --color-ink-secondary: #6B7280;
+  --color-accent:        #2563EB;
+  --color-accent-light:  rgba(37, 99, 235, 0.08);
+  --color-border:        rgba(0, 0, 0, 0.08);
+
+  --font-heading: var(--font-syne), 'Syne', system-ui, sans-serif;
+  --font-body:    var(--font-dm-sans), 'DM Sans', system-ui, sans-serif;
+}
+
+/* ─── Base ───────────────────────────────────────────── */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar       { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--color-bg); }
+  ::-webkit-scrollbar-thumb { background: var(--color-accent); border-radius: 999px; }
+}
+
+/* ─── Utilities ──────────────────────────────────────── */
+@layer utilities {
+  /* Glassmorphism navbar */
+  .glass-nav {
+    background: rgba(249, 249, 249, 0.80);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(0, 0, 0, 0.07);
+  }
+
+  /* Section wrapper */
+  .section-container {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 3rem);
+  }
+
+  .font-heading { font-family: var(--font-heading); }
+  .font-body    { font-family: var(--font-body); }
+  .text-accent  { color: var(--color-accent); }
+  .bg-accent    { background-color: var(--color-accent); }
+}
+
+/* ─── Animations ─────────────────────────────────────── */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes mobileMenuOpen {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-navbar       { animation: fadeInDown    0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-slide-in     { animation: slideInLeft   0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-mobile-menu  { animation: mobileMenuOpen 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-fade-up      { animation: fadeInUp      0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
